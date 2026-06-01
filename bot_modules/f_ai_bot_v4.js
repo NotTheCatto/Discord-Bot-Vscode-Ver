@@ -134,6 +134,37 @@ function detectCategory(text) {
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ── Extract year and month from a query string ────────────────────────────────
+const MONTH_MAP = {
+  january: '01', february: '02', march: '03', april: '04',
+  may: '05', june: '06', july: '07', august: '08',
+  september: '09', october: '10', november: '11', december: '12',
+  jan: '01', feb: '02', mar: '03', apr: '04',
+  jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
+};
+
+function extractDateInfo(text) {
+  const lower = text.toLowerCase();
+  const yearMatch = lower.match(/\b(20\d{2})\b/);
+  const year = yearMatch ? yearMatch[1] : null;
+
+  let month = null;
+  for (const [name, num] of Object.entries(MONTH_MAP)) {
+    if (lower.includes(name)) { month = num; break; }
+  }
+
+  return { year, month };
+}
+
+function stripDateFromQuery(text) {
+  let q = text
+    .replace(/\b20\d{2}\b/g, '')                         // strip 4-digit years
+    .replace(new RegExp(Object.keys(MONTH_MAP).join('|'), 'gi'), '') // strip month names
+    .replace(/\s+/g, ' ').trim();
+  return q;
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
 // ── Query cleaner (strip filler words) ───────────────────────────────────────
 function buildSearchQuery(text) {
   const fillerWords = [
@@ -226,10 +257,38 @@ async function searchMovie(rawQuery) {
 
 // ── RAWG (Games) ──────────────────────────────────────────────────────────────
 async function searchGame(rawQuery) {
-  const query = buildSearchQuery(rawQuery);
+  const { year, month } = extractDateInfo(rawQuery);
+
+  // Strip date words before cleaning so filler-word pass doesn't mangle them
+  const stripped = year ? stripDateFromQuery(rawQuery) : rawQuery;
+  const titleQuery = buildSearchQuery(stripped);
+
+  // Generic release-list keywords — if only these remain, don't send as search term
+  const releaseKeywords = ['game release', 'game releases', 'release', 'releases', 'games'];
+  const isReleaseListQuery = !titleQuery ||
+    releaseKeywords.some(k => titleQuery.toLowerCase().trim() === k);
+
+  // Build RAWG date range
+  let dateRange = null;
+  if (year && month) {
+    const lastDay = new Date(parseInt(year), parseInt(month), 0).getDate();
+    dateRange = `${year}-${month}-01,${year}-${month}-${lastDay}`;
+  } else if (year) {
+    dateRange = `${year}-01-01,${year}-12-31`;
+  }
+
+  // Build URL params
+  const params = new URLSearchParams({ page_size: '8', key: process.env.RAWG_KEY });
+  if (!isReleaseListQuery) params.set('search', titleQuery);
+  if (dateRange) {
+    params.set('dates', dateRange);
+    params.set('ordering', '-released');
+  }
+
+  const url = `https://api.rawg.io/api/games?${params.toString()}`;
+  console.log(`🎮 RAWG URL: ${url}`);
+
   try {
-    console.log(`🎮 RAWG searching: ${query}`);
-    const url = `https://api.rawg.io/api/games?search=${encodeURIComponent(query)}&page_size=4&key=${process.env.RAWG_KEY}`;
     const response = await fetch(url);
     if (!response.ok) {
       console.error('RAWG failed:', response.status);
@@ -238,11 +297,17 @@ async function searchGame(rawQuery) {
     const data = await response.json();
     if (!data.results?.length) return null;
 
-    const parts = ['**Games Found:**'];
-    data.results.slice(0, 4).forEach(g => {
+    const label = dateRange
+      ? `**Games${isReleaseListQuery ? ' releasing' : ''} in ${month ? `${Object.keys(MONTH_MAP).find(k => MONTH_MAP[k] === month)?.replace(/^\w/, c => c.toUpperCase())} ` : ''}${year || ''}:**`
+      : `**Games Found:**`;
+
+    const parts = [label];
+    data.results.slice(0, 5).forEach(g => {
       const platforms = g.platforms?.map(p => p.platform.name).slice(0, 3).join(', ') || 'N/A';
-      parts.push(`• **${g.name}** — ⭐ ${g.rating}/5 | 📅 ${g.released || 'TBA'} | 🎮 ${platforms}`);
+      const link = g.slug ? `🔗 [RAWG](https://rawg.io/games/${g.slug})` : '';
+      parts.push(`• **${g.name}** — ⭐ ${g.rating}/5 | 📅 ${g.released || 'TBA'} | 🎮 ${platforms} ${link}`.trim());
     });
+
     const result = parts.join('\n').trim();
     console.log(`RAWG returned ${result.length} chars`);
     return result;
