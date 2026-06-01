@@ -32,13 +32,13 @@ client.once('ready', async () => {
 require('./bot_modules/m_word_trigger.js');
 require('./bot_modules/f_ai_bot.js');
 require('./bot_modules/m_photo_tracker.js');
-require('./bot_modules/m_stay_up.js');
 require('./bot_modules/f_info_retrieve.js');
 require('./bot_modules/f_music.js');
 
-require('./additional_modules/caller1.js');
-require('./additional_modules/caller2.js');
-require('./additional_modules/caller3.js');
+// require('./bot_modules/m_stay_up.js');
+// require('./additional_modules/caller1.js');
+// require('./additional_modules/caller2.js');
+// require('./additional_modules/caller3.js');
 
 
 //EXPERIMENTING NEW FEATURE SECTION 
