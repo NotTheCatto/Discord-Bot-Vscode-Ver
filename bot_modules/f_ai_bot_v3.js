@@ -30,7 +30,8 @@ const MAX_HISTORY = 30;
 
 // ── Free models to rotate through when rate limited ──────────────────────────
 const FREE_MODELS = [
-    "poolside/laguna-m.1:free",
+    "gemini-1.5-flash:free",
+    "gemini-1.5-pro:free",
     "qwen/qwen3-next-80b-a3b-instruct:free",
     "antropic/claude-2:free",
   "nvidia/nemotron-3-nano-30b-a3b:free",

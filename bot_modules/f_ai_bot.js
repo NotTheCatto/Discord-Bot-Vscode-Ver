@@ -94,11 +94,13 @@ async function getChannelContext(channel, limit = 30) {
 // ─────────────────────────────────────────────────────────────────────────────
 // ── Free models to rotate through when rate limited ──────────────────────────
 const FREE_MODELS = [
-  "nvidia/nemotron-3-nano-30b-a3b:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "mistralai/mistral-7b-instruct:free",
-  "google/gemma-3-27b-it:free",
-  "deepseek/deepseek-r1-0528-qwen3-8b:free",
+      "gemini-1.5-flash:free",
+    "gemini-1.5-pro:free",
+  // "nvidia/nemotron-3-nano-30b-a3b:free",
+  // "meta-llama/llama-3.3-70b-instruct:free",
+  // "mistralai/mistral-7b-instruct:free",
+  // "google/gemma-3-27b-it:free",
+  // "deepseek/deepseek-r1-0528-qwen3-8b:free",
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -106,11 +108,11 @@ const FREE_MODELS = [
 async function fetchFromAny(messages) {
   for (const model of FREE_MODELS) {
     console.log(`Trying model: ${model}`);
-    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+        "Authorization": `Bearer ${process.env.GOOGLE_API_KEY}`,
         "HTTP-Referer": "https://your-site.com",
         "X-Title": "Discord Bot"
       },
