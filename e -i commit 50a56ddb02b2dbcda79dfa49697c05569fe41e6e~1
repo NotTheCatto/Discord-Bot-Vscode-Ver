@@ -1,0 +1,610 @@
+[33mcommit 865bcf155985ea64eeca4e845b298759a1c18a59[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Mon Jun 1 18:58:08 2026 +0800
+
+    switch ai model to google gemini
+
+[33mcommit ca49e068465db1b5bdd763cbba103dd3eb30ef7d[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Mon Jun 1 18:31:25 2026 +0800
+
+    swoitching model
+
+[33mcommit 50a56ddb02b2dbcda79dfa49697c05569fe41e6e[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Mon Jun 1 18:10:25 2026 +0800
+
+    +some update
+
+[33mcommit fcb88985711302ba59b6e9f76892e992ce2fb182[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Mon Jun 1 16:32:49 2026 +0800
+
+    -removed file
+    +ai update
+
+[33mcommit a7cde3386846138762687d70304fbadbe5587f52[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Mon Jun 1 16:06:41 2026 +0800
+
+    -modified ai content
+
+[33mcommit 037a409d050bc76c45afa1dcaaa6a112023f9ad5[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Mon Jun 1 16:00:28 2026 +0800
+
+    +change ai content
+
+[33mcommit 663742f8cd716beb68dceae543667889f099982d[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Thu May 28 18:12:24 2026 +0800
+
+    +added 3 caller bot
+
+[33mcommit 5da06cc466cdca37bec5498ad3718271e8cf6f69[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Thu May 28 17:17:56 2026 +0800
+
+    +added 2nd bot
+
+[33mcommit a5dbde5ddc961fe96246e01d15614fd63f3e8f5e[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Thu May 28 17:09:34 2026 +0800
+
+    +rename token var
+
+[33mcommit e7eea7be6b50082ae4c47db3257ad1dc28e54d80[m
+Merge: 6e5e6dd 2670ddf
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Fri May 22 20:59:46 2026 +0800
+
+    Merge branch 'main' of https://github.com/laeffy7403/Discord-Bot-Vscode-Ver
+
+[33mcommit 6e5e6ddd34a26e909211cd0b18d100c788462a7c[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Fri May 22 20:59:44 2026 +0800
+
+    db record
+
+[33mcommit 2670ddf0ea363a2871bf8329f6880f96e64ada69[m
+Author: YeePing <149581355+laeffy7403@users.noreply.github.com>
+Date:   Fri May 22 20:58:16 2026 +0800
+
+    Update Node.js version in prerequisites
+
+[33mcommit e44f9bdbf2089473f90ed230dd79ad38fd662678[m
+Author: YeePing <149581355+laeffy7403@users.noreply.github.com>
+Date:   Fri May 22 20:50:13 2026 +0800
+
+    Update Node.js version in README
+
+[33mcommit 28c7d3b40657a21cf7bf64f238713e471ef5aeda[m
+Author: YeePing <149581355+laeffy7403@users.noreply.github.com>
+Date:   Fri May 22 20:43:27 2026 +0800
+
+    Revise README with updated project details and features
+    
+    Updated README to reflect new features and installation instructions.
+
+[33mcommit 8e8f57b2fe0646d60469154ad41ca7189251f841[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Fri May 22 20:30:36 2026 +0800
+
+    +standard rename
+
+[33mcommit 83dd70b64c40f6f0ac397196666fd35bb60996b9[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Fri May 22 19:54:48 2026 +0800
+
+    +bot retrive user convo data limit
+
+[33mcommit e93314ed4298852f1cfcf980eba7fab87ea71d16[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Fri May 22 19:48:43 2026 +0800
+
+    + switching ai model
+
+[33mcommit ad616aa554de0795136fa1fb6d553a5508e6416a[m
+Author: laeffy7403 <laeffy7403@gmail.com>
+Date:   Fri May 22 19:48:20 2026 +0800
+
+    +switching Ai model
+    +renaming module
+
+[33mcommit e3e1bd2934e4483e68803035097dbc48a1f619ae[m
+Merge: 534532d 35b02d4
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jan 29 21:37:52 2026 +0800
+
+    Merge branch 'main' of https://github.com/laeffy7403/Discord-Bot-Vscode-Ver
+
+[33mcommit 534532dc1c80b55b941c203b67676b7b356be20a[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jan 29 21:37:47 2026 +0800
+
+    switching ai model to nvidia model
+
+[33mcommit 35b02d4e30c561f96ae0134cb91359b9769f4ef6[m
+Author: LigitPizza <149581355+laeffy7403@users.noreply.github.com>
+Date:   Thu Dec 11 21:47:35 2025 +0800
+
+    Update README
+
+[33mcommit 71977dba509f3d57a2b9865bf0d0f48466fc2292[m
+Merge: b79d88c f17131f
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Dec 11 21:46:13 2025 +0800
+
+    Merge branch 'main' of https://github.com/laeffy7403/Discord-Bot-Vscode-Ver
+
+[33mcommit b79d88cccb1e8898cffd2f8362c59f2f7edc5abc[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Dec 11 21:46:09 2025 +0800
+
+    Added Music features
+
+[33mcommit f17131f94b571b504d55166fd3aecbfa7a15c6ef[m
+Author: LigitPizza <149581355+laeffy7403@users.noreply.github.com>
+Date:   Thu Dec 11 19:06:28 2025 +0800
+
+    Update README
+
+[33mcommit 8ebd88f3114d721922258bd5bba956e1cbd0620a[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Dec 11 19:02:34 2025 +0800
+
+    module rename for better eyeing
+
+[33mcommit 56fc5488529431d6721e3700ac50819fb8ee50d4[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Dec 11 18:55:22 2025 +0800
+
+    switch ai model from wen to mistralai
+
+[33mcommit aee63fb6f285cd049dfaafb1001515b18316261f[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Oct 9 18:26:14 2025 +0800
+
+    added ADVANCED FEATURES
+
+[33mcommit 5078440db058bd35130d99eb739d64760b9fb5ab[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Oct 9 16:18:55 2025 +0800
+
+    ADDED:
+    
+    logAccess() - Logs all data access attempts
+    exportUserData() - Exports data to JSON files
+    Directory creation for ./logs and ./data
+
+[33mcommit 1055ad34bc7f111ba13691b0386049066a792c95[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Oct 9 00:08:24 2025 +0800
+
+    add discord user id expose features + rephrase commands manual
+
+[33mcommit 796e553e6058e06d2abb8aa86f349e6f8ae474bf[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jul 2 11:01:51 2025 +0800
+
+    temparature to 0 from 0.7 more accuracy
+
+[33mcommit a3467600518634e3a4a4dd43c1df474cbea63027[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sun Jun 15 16:17:06 2025 +0800
+
+    add header to manual
+
+[33mcommit 3dbdde0c24f3f91706f9fe12035ff7d2d2ad2036[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sun Jun 15 03:55:27 2025 +0800
+
+    fixing left off commands
+
+[33mcommit 0f362d8235091a3f38f4606a390ae2f865a7eeda[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sun Jun 15 03:49:01 2025 +0800
+
+    reformat command
+
+[33mcommit 7fdd4ff6b64a4c25007f252f4692fb041baf2daf[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sun Jun 15 03:12:57 2025 +0800
+
+    update
+
+[33mcommit 4f78f86f7b10e56cbfa7c3d5703372af5287297a[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sat Jun 14 02:14:18 2025 +0800
+
+    reformat commands list
+
+[33mcommit 094e5396a6566248d00693f02721827812be8716[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Fri Jun 13 20:30:03 2025 +0800
+
+    added db for ai chat history and ai able to rmb history based on chat
+
+[33mcommit 72db9663e038cd65bc4f24b9835b9f480279f037[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Fri Jun 13 19:38:09 2025 +0800
+
+    reply to user
+
+[33mcommit 6cf2a98a4407836aa0cf635d37e33fb7643c2994[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Fri Jun 13 16:30:28 2025 +0800
+
+    added uptime command
+
+[33mcommit ca282790497fd9756011add5e6e09c2fc5d36cf0[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Fri Jun 13 11:48:33 2025 +0800
+
+    spaces
+
+[33mcommit edb357c4a7bdd237faf0954f2c1e44a1a2ab8e1b[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Fri Jun 13 11:30:23 2025 +0800
+
+    some some changes
+
+[33mcommit 7bff92feb9f87afe618e877c5b5e682bb5149afc[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Fri Jun 13 01:15:00 2025 +0800
+
+    switch var to conastant
+
+[33mcommit 5cc51f0dc907e35512c90ca93a72266099f4e3f8[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 23:34:53 2025 +0800
+
+    switching node ver back to og
+
+[33mcommit 7ddb68feaf61b7042431af2075d81b57473a408b[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 21:43:20 2025 +0800
+
+    some testing
+
+[33mcommit 13a69a4dfbbcbbd39fa6c1094ae268fe2e1b99f4[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 15:42:40 2025 +0800
+
+    fixed recursive pinging
+
+[33mcommit e5856d0c893937360608680cdec1873af0bc29fa[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 15:31:27 2025 +0800
+
+    changing back to 5min
+
+[33mcommit 999f50a654d36a544d54904ea7e8ff0db7f8500a[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 15:04:23 2025 +0800
+
+    close pinging for now
+
+[33mcommit 0e0506ce2fcfc589b755b44fcc3fabec604de7f1[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 11:17:18 2025 +0800
+
+    text msg
+
+[33mcommit 69c1e54d83e289f56d52ebcc22527dd14cd2ba06[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 11:13:19 2025 +0800
+
+    console msg
+
+[33mcommit fdb70864a2d3d04e26889dda1630776289abaf6f[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 11:09:12 2025 +0800
+
+    changes up time value to 1min
+
+[33mcommit c427015d5427219a32d911cba144aaeba2e2f35a[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 01:12:14 2025 +0800
+
+    chnages 6 min to 7
+
+[33mcommit 75c1fa193629d5b540d180d296ce4b4884a64b57[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 01:04:59 2025 +0800
+
+    port change
+
+[33mcommit 8324201bf9266e735d8d140776ef40a23c8f8c61[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 00:51:15 2025 +0800
+
+    fixed
+
+[33mcommit 4cb388c361f76a95d8581357d4fe7c278dddf5ca[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 00:07:07 2025 +0800
+
+    add a few word to trigger for longest stand
+
+[33mcommit 69ff0b18af37bae0d3f916df553948c8c5f61507[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 00:04:04 2025 +0800
+
+    changes 5 min to 6min
+
+[33mcommit bab1c9ac61a0f504ea085b5098339c546448c3ab[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 00:02:23 2025 +0800
+
+    duplicate fixed
+
+[33mcommit 74fbcf3d0e0fd71dc0a2de2513bf26c67125bb8f[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 12 00:01:41 2025 +0800
+
+    added a few specific times trigger msg
+
+[33mcommit 1544a543f678afa817f27234756d6e9ec8c2b91b[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 22:33:51 2025 +0800
+
+    longest stay up possible
+
+[33mcommit 6ae9253549dfa0d0ec33f800f90c2d2cb898e143[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 21:55:50 2025 +0800
+
+    add br
+
+[33mcommit e44a4d27a960d417dee8420e65dbcfeccf68cef0[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 21:54:32 2025 +0800
+
+    channel.send("-- wes --") unnull
+
+[33mcommit 9ff121621937fb6e948601d11f1f23dffa5f53bd[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 21:40:39 2025 +0800
+
+    recursive word triggering
+
+[33mcommit f77fe62f8fd722940e957e344e3cc2e3f5a1121d[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 21:24:24 2025 +0800
+
+    added signaling
+
+[33mcommit 5d3af4dc1d023c74970c4e0abc836e86fd5d517f[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 17:57:42 2025 +0800
+
+    set counter every 5min
+
+[33mcommit 9f30ec99fabc7f674cb62add8223e2290c53517b[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 17:51:34 2025 +0800
+
+    change nothing
+
+[33mcommit a68e46888ec078de207e0f615db3ed1f81cb7199[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 16:21:09 2025 +0800
+
+    stay-up add 5min respond
+
+[33mcommit a9748b51c6023421f04d2955b480aabc9e9493f0[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 05:25:22 2025 +0800
+
+    stay up
+
+[33mcommit def63068d1577fe8b0d976b2451f5943b5cb34db[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 04:44:17 2025 +0800
+
+    modified commands
+
+[33mcommit 7542dd5a6f4a462bdf38ba660d5785254d8082ac[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 04:39:45 2025 +0800
+
+    modified command
+
+[33mcommit 5fcf32fa0614d0e827997ca88839edab712f32b0[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 04:22:01 2025 +0800
+
+    remove line at 8
+
+[33mcommit 6af1b486145406d53e2df6d6860c14e729303a1f[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 04:08:24 2025 +0800
+
+    gfgfgf
+
+[33mcommit fd57b56908fc233388beef1ac65aac8ba571ec42[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 04:03:35 2025 +0800
+
+    separating modules into files(3) added a db
+
+[33mcommit 8a8ebc2385971833e5a70be52df83a9a209c9b91[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 11 00:36:51 2025 +0800
+
+    switchin around deepseek qwen and deepseek
+
+[33mcommit 90b0beba24de10d59d58c9cec0726e993ebdfeb9[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Tue Jun 10 23:22:03 2025 +0800
+
+    changing model to deepseek becuase its free
+
+[33mcommit 810757c385cba9ef3ba05c88e6efbbd17c30fc94[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Tue Jun 10 18:48:00 2025 +0800
+
+    model change to claude hakui 3 from gpt 4
+
+[33mcommit fc29b8c680d6ed67405d2a9f00ca5868757daaf3[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Tue Jun 10 03:20:08 2025 +0800
+
+    json nw ver
+
+[33mcommit e28a4ea0c8d886cdbe35edc0b3b6dd64871636bb[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Tue Jun 10 01:36:43 2025 +0800
+
+    toggle acce wwithiut server permission
+
+[33mcommit 80a44dc9ed4d6eb06ba24306c070733b08afba83[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sat Jun 7 01:34:10 2025 +0800
+
+    fixed text length limit issue in discord
+
+[33mcommit 6930c180feed1bcfc69ccc889c5a9116edb74175[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sat Jun 7 01:30:05 2025 +0800
+
+    d
+
+[33mcommit 68b258f0b6571ae25d1b36f31bf76ce807d98da7[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sat Jun 7 01:24:35 2025 +0800
+
+    added some copypasta
+
+[33mcommit 9448267b0fcc6ebf11911afbb605353534ca1e3c[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Sat Jun 7 01:10:50 2025 +0800
+
+    chage command on toggle control
+
+[33mcommit a3867466e340da2c851f04365a4cc4e7ac578d17[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Fri Jun 6 17:20:20 2025 +0800
+
+    better command for toggle
+
+[33mcommit a9501d1e078dabec60c492b4ac85051aefd23a2f[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 19:22:38 2025 +0800
+
+    minor change
+
+[33mcommit c76618bfa68260bd76b493e5ee27eeb05e7c1950[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 16:38:20 2025 +0800
+
+    updated readme
+
+[33mcommit fc3847c4908655955d96ba8bfef78f6ff98307fa[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 16:34:19 2025 +0800
+
+    some fixing
+
+[33mcommit 44159409471e5b37eeb499dd9a501e455f2da92c[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 15:56:44 2025 +0800
+
+    reove word
+
+[33mcommit b59b98371fbd78c65d0524765ce356be5ad77449[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 15:45:04 2025 +0800
+
+    remove api
+
+[33mcommit 79eb0fa06483feb725876d0ba860b5261e3de8f5[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 15:43:56 2025 +0800
+
+    private back env
+
+[33mcommit f3b2df44b99c0d79b5a789d1a9279e9370d6d82c[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 15:25:24 2025 +0800
+
+    upload key
+
+[33mcommit 9b41e48cf7fdced139879660e5e7c551572f714e[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 15:19:35 2025 +0800
+
+    added src origin when running
+
+[33mcommit 97addc2ba9b8b75b98ffdb8822063ed2f73cde32[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 02:32:08 2025 +0800
+
+    msg modify
+
+[33mcommit 4c69aa78f575ce656bbc25001a7602198f44be2c[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Thu Jun 5 01:56:15 2025 +0800
+
+    push
+
+[33mcommit eb6ee39c23c7c3aa5bc1c79b069dae66f0a92c03[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 22:07:23 2025 +0800
+
+    update help key word user-manual
+
+[33mcommit c8ccc8ccedf060912e7f81101e091e2ff62cbec4[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 21:54:29 2025 +0800
+
+    added keyword trigerring contorl
+
+[33mcommit 77490e62814d01113008de665a5201d8a1e98109[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 04:40:51 2025 +0800
+
+    ajshgdaif
+
+[33mcommit ab8073db7702daeba60ddba788fa8d2073e92e1b[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 04:11:14 2025 +0800
+
+    some batch
+
+[33mcommit c8bb8a4744dff12cb0fd0475d706632a83bc39c6[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 03:51:03 2025 +0800
+
+    grammer correction
+
+[33mcommit d46e5865d388cfb7362da385e9df287fd81a674c[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 03:46:36 2025 +0800
+
+    readme
+
+[33mcommit 86b9d82e3b5882e65d0c85e3cb515ebe3ad4a9ec[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 03:40:26 2025 +0800
+
+    remove and modifying text
+
+[33mcommit cd481706f79fbbcf3cc317bc8fc4bf589e21b637[m
+Author: LigitPizza <laeffy7403@gmail.com>
+Date:   Wed Jun 4 02:58:41 2025 +0800
+
+    cleaned up repo. added proper .gitignore
+
+[33mcommit 8ed3fbb5640430edfab72a8c5e3247cc93bdd53f[m
+Author: LigitPizza <149581355+laeffy7403@users.noreply.github.com>
+Date:   Tue Jun 3 16:59:01 2025 +0000
+
+    backup purpose or migrate ide
+
+[33mcommit 147b3f996d571474f9daa04ab13cb6224a045058[m
+Author: Yee Ping Ping <10276310-Yee-PingPing@users.noreply.replit.com>
+Date:   Mon Jun 2 17:03:16 2025 +0000
+
+    Initial commit
