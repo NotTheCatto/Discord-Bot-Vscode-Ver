@@ -30,8 +30,8 @@ const MAX_HISTORY = 30;
 
 // ── Gemini models ─────────────────────────────────────────────────────────────
 const FREE_MODELS = [
-//   "gemini-2.5-flash",
-//   "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
   "gemini-3.1-flash-lite",
   "gemini-3-flash-live",
 ];
