@@ -30,8 +30,10 @@ const MAX_HISTORY = 30;
 
 // ── Gemini models ─────────────────────────────────────────────────────────────
 const FREE_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
+//   "gemini-2.5-flash",
+//   "gemini-2.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3-flash-live",
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -126,8 +128,8 @@ const TAVILY_TRIGGERS = [
 
 function detectCategory(text) {
   const lower = text.toLowerCase();
-  if (NEWS_TRIGGERS.some(t => lower.includes(t)))   return 'news';
   if (MOVIE_TRIGGERS.some(t => lower.includes(t)))  return 'movie';
+  if (NEWS_TRIGGERS.some(t => lower.includes(t)))   return 'news';
   if (GAME_TRIGGERS.some(t => lower.includes(t)))   return 'game';
   if (TAVILY_TRIGGERS.some(t => lower.includes(t))) return 'tavily';
   return null; // no search needed, use AI knowledge
@@ -172,12 +174,17 @@ function buildSearchQuery(text) {
     'hey', 'yo', 'bro', 'please', 'pls', 'lah', 'la', 'ah', 'oh',
     'did', 'does', 'is there', 'are there', 'how is', 'how was',
     'omg', 'wtf', 'any', 'about', 'the', 'a ', 'an ',
+    //
+    'rating', 'ratings', 'rated', 'score', 'review', 'reviews',
+    'movie', 'film', 'show', 'series', 'streaming',
   ];
   let query = text.toLowerCase();
   fillerWords.forEach(word => {
     query = query.replace(new RegExp(`\\b${word}\\b`, 'gi'), '');
   });
   query = query.replace(/\s+/g, ' ').trim();
+  // Fix cases like "kombat2" → "kombat 2"
+  query = query.replace(/([a-zA-Z])(\d)/g, '$1 $2').replace(/(\d)([a-zA-Z])/g, '$1 $2');
   query = query.charAt(0).toUpperCase() + query.slice(1);
   console.log(`🔧 Query cleaned: "${text}" → "${query}"`);
   return query;
@@ -213,43 +220,98 @@ async function searchNews(rawQuery) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── OMDB (Movies & Shows) ─────────────────────────────────────────────────────
+// async function searchMovie(rawQuery) {
+//   const query = buildSearchQuery(rawQuery);
+//   try {
+//     console.log(`🎬 OMDB searching: ${query}`);
+//     const url = `https://www.omdbapi.com/?t=${encodeURIComponent(query)}&apikey=${process.env.OMDB_KEY}`;
+//     const response = await fetch(url);
+//     if (!response.ok) {
+//       console.error('OMDB failed:', response.status);
+//       return null;
+//     }
+//     const d = await response.json();
+//     if (d.Response === 'False') {
+//       // Try search instead of exact title
+//       const searchUrl = `https://www.omdbapi.com/?s=${encodeURIComponent(query)}&apikey=${process.env.OMDB_KEY}`;
+//       const searchRes = await fetch(searchUrl);
+//       const searchData = await searchRes.json();
+//       if (searchData.Response === 'False') return null;
+
+//       const parts = ['**Movies/Shows Found:**'];
+//       searchData.Search.slice(0, 4).forEach(item => {
+//         parts.push(`• **${item.Title}** (${item.Year}) — ${item.Type}`);
+//       });
+//       return parts.join('\n').trim();
+//     }
+
+//     const result = [
+//       `**${d.Title}** (${d.Year})`,
+//       `⭐ IMDb: ${d.imdbRating} | 🎭 Genre: ${d.Genre}`,
+//       `📝 ${d.Plot}`,
+//       `🎬 Director: ${d.Director} | 👥 Cast: ${d.Actors}`,
+//       d.BoxOffice ? `💰 Box Office: ${d.BoxOffice}` : '',
+//     ].filter(Boolean).join('\n');
+
+//     console.log(`OMDB returned ${result.length} chars`);
+//     return result;
+//   } catch (err) {
+//     console.error('OMDB error:', err);
+//     return null;
+//   }
+// }
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── TMDB (Movies & Shows) ─────────────────────────────────────────────────────
 async function searchMovie(rawQuery) {
   const query = buildSearchQuery(rawQuery);
   try {
-    console.log(`🎬 OMDB searching: ${query}`);
-    const url = `https://www.omdbapi.com/?t=${encodeURIComponent(query)}&apikey=${process.env.OMDB_KEY}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      console.error('OMDB failed:', response.status);
+    console.log(`🎬 TMDB searching: ${query}`);
+
+    // Search for movie/show
+    const searchUrl = `https://api.themoviedb.org/3/search/multi?query=${encodeURIComponent(query)}&api_key=${process.env.TMDB_KEY}`;
+    const searchRes = await fetch(searchUrl);
+    if (!searchRes.ok) {
+      console.error('TMDB search failed:', searchRes.status);
       return null;
     }
-    const d = await response.json();
-    if (d.Response === 'False') {
-      // Try search instead of exact title
-      const searchUrl = `https://www.omdbapi.com/?s=${encodeURIComponent(query)}&apikey=${process.env.OMDB_KEY}`;
-      const searchRes = await fetch(searchUrl);
-      const searchData = await searchRes.json();
-      if (searchData.Response === 'False') return null;
+    const searchData = await searchRes.json();
+    console.log(`🎬 TMDB raw results:`, JSON.stringify(searchData).slice(0, 500));  // ← add this
+    if (!searchData.results?.length) return null;
 
-      const parts = ['**Movies/Shows Found:**'];
-      searchData.Search.slice(0, 4).forEach(item => {
-        parts.push(`• **${item.Title}** (${item.Year}) — ${item.Type}`);
-      });
-      return parts.join('\n').trim();
-    }
+    // Grab top result
+    const top = searchData.results[0];
+    const isMovie = top.media_type === 'movie';
+    const id = top.id;
+    const type = isMovie ? 'movie' : 'tv';
+
+    // Fetch full details
+    const detailUrl = `https://api.themoviedb.org/3/${type}/${id}?api_key=${process.env.TMDB_KEY}&append_to_response=credits`;
+    const detailRes = await fetch(detailUrl);
+    if (!detailRes.ok) return null;
+    const d = await detailRes.json();
+
+    const title    = d.title || d.name;
+    const year     = (d.release_date || d.first_air_date || '').slice(0, 4);
+    const rating   = d.vote_average?.toFixed(1) || 'N/A';
+    const votes    = d.vote_count?.toLocaleString() || '0';
+    const overview = d.overview?.slice(0, 300) || 'No overview available.';
+    const genres   = d.genres?.map(g => g.name).join(', ') || 'N/A';
+    const cast     = d.credits?.cast?.slice(0, 4).map(c => c.name).join(', ') || 'N/A';
+    const status   = d.status || 'N/A';
 
     const result = [
-      `**${d.Title}** (${d.Year})`,
-      `⭐ IMDb: ${d.imdbRating} | 🎭 Genre: ${d.Genre}`,
-      `📝 ${d.Plot}`,
-      `🎬 Director: ${d.Director} | 👥 Cast: ${d.Actors}`,
-      d.BoxOffice ? `💰 Box Office: ${d.BoxOffice}` : '',
-    ].filter(Boolean).join('\n');
+      `**${title}** (${year}) — ${type === 'tv' ? '📺 TV Show' : '🎬 Movie'}`,
+      `⭐ TMDB: ${rating}/10 (${votes} votes) | 🎭 Genre: ${genres}`,
+      `📝 ${overview}`,
+      `👥 Cast: ${cast}`,
+      `📌 Status: ${status}`,
+    ].join('\n');
 
-    console.log(`OMDB returned ${result.length} chars`);
+    console.log(`TMDB returned ${result.length} chars`);
     return result;
   } catch (err) {
-    console.error('OMDB error:', err);
+    console.error('TMDB error:', err);
     return null;
   }
 }
@@ -493,8 +555,10 @@ Guidelines:
 - Use plain language, avoid unnecessary jargon
 - If someone asks a technical question, break it down step by step
 - Don't pad responses with filler phrases like "Great question!" or "Certainly!"
-${searchResults
-  ? `\nReal-time data retrieved for this query — use this to give an accurate up-to-date answer:\n${searchResults}`
+- When real-time data is provided above, treat it as ground truth — never contradict or ignore it
+- NEVER say you don't have information when real-time data has been provided above — use it to answer the question. If the data is incomplete, say "Based on the information I have..." and answer as best you can using that data.
+$${searchResults
+  ? `\nIMPORTANT: You MUST base your answer ONLY on the following real-time data. Do NOT use your training knowledge for this topic. Do NOT say you don't have information — the data below IS your information:\n\n${searchResults}\n\nPresent this data clearly to the user.`
   : '\nNo real-time data was retrieved. Answer from your own training knowledge and be transparent if something may be outdated.'}
 ${channelContext ? `\nRecent channel conversation for context:\n${channelContext}` : ''}`
       },
