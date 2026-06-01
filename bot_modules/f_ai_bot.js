@@ -94,8 +94,8 @@ async function getChannelContext(channel, limit = 30) {
 // ─────────────────────────────────────────────────────────────────────────────
 // ── Free models to rotate through when rate limited ──────────────────────────
 const FREE_MODELS = [
-      "gemini-1.5-flash:free",
-    "gemini-1.5-pro:free",
+    "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
   // "nvidia/nemotron-3-nano-30b-a3b:free",
   // "meta-llama/llama-3.3-70b-instruct:free",
   // "mistralai/mistral-7b-instruct:free",
