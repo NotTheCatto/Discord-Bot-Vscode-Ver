@@ -115,7 +115,7 @@ const MOVIE_TRIGGERS = [
 
 const GAME_TRIGGERS = [
   'game', 'game release', 'launch date', 'came out', 'dropping',
-  'dlc', 'update', 'patch', 'steam', 'playstation', 'xbox', 'nintendo',
+  'dlc', 'update', 'patch', 'steam', 'playstation', 'xbox', 'nintendo', 
 ];
 
 const TAVILY_TRIGGERS = [
