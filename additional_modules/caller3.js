@@ -44,7 +44,7 @@ const UP_TIME_1 = 10;
 const BR = '----------------------------------------';
 
 client.once('ready', () => {
-  console.log(`Logged in as ${client.user.tag} ${UP_TIME_1} min counter up`);
+  console.log(`✅Logged in as ${client.user.tag},Counter Up`);
   const channelId = '1509495512775004230';
   const interval = UP_TIME_1 * 60 * 1000; // 10 minutes in milliseconds
   var i = 0;

@@ -10,7 +10,7 @@ client.once('ready', async () => {
   try {
     creator = await client.users.fetch("693111194319323197");
     // 693111194319323197 old acc
-    console.log(`✅Logged in as ${client.user.tag}, Word`);
+    console.log(`✅Logged in as ${client.user.tag}, Moderators up`);
   } catch (err) {
     console.error("Failed to fetch owner user:", err);
   }

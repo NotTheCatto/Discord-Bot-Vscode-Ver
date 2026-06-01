@@ -208,7 +208,7 @@ async function getYouTubeUrl(searchQuery) {
 
 // Bot ready
 client.once("ready", () => {
-  console.log(`✅ Music Bot Online: ${client.user.tag}`);
+  console.log(`✅Logged in as ${client.user.tag}, Music Up`);
 });
 
 // Command handler

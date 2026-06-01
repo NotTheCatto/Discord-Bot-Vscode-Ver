@@ -21,7 +21,7 @@ let creator;
 client.once('ready', async () => {
   try {
     creator = await client.users.fetch("693111194319323197");
-    console.log(`✅Logged in as ${client.user.tag} owned by ${creator.tag}, Main`);
+    console.log(`✅Logged in as ${client.user.tag}, owned by ${creator.tag}. Execution Up`);
   } catch (err) {
     console.error("Failed to fetch owner user:", err);
   }
@@ -66,7 +66,16 @@ client.on("messageCreate", message => {
     "`@wes {your message}` - Chat directly with the AI.\n"+
     "`ai--clearmemo` - Clears your AI chat memory.\n"+
     "`ai--memostat` - Displays your conversation statistics.\n"+
-    "\n**Note:** The AI uses data from 2021–2022, so some information may be outdated. Long messages may take a while to process due to response latency.\n";
+    "`--helpai` - Show AI-specific help information.\n"+
+    "\n**Note:** the AI model is constantly changing, so some information may be outdated (late or early 2025). Long messages may take a while to process due to response latency.\n";
+    // ai model is constantly changing, so some infoamtion may be outdated (late or early 2025) 
+
+    var manualAIAdv = "\n\n**# AI Commands** [Always available — not affected by keyword control]\n"+
+    "`ai--clearmemo` - Clears your AI chat memory.\n"+
+    "`ai--memostat` - Displays your conversation statistics.\n"+
+    "`ai--setlocation` - Save your location (persists forever) add state and city\n"+
+    "`ai--mylocation` - Check your saved location\n"+
+    "`ai--clearlocation` - Remove your location\n";
     
     var manualPhoto = "\n\n**# Photo Tracker Commands** [Always available — not affected by keyword control]\n"+
     "`-mystat` - View your photo upload statistics.\n"+
@@ -103,6 +112,11 @@ client.on("messageCreate", message => {
       if (msgContent.includes("--help")) {  
       message.reply(manualToggle + manualAI + manualMusic + manualGeneral + botMsg);
     }
+
+    if (msgContent.includes("--helpai")) {
+      message.reply(manualToggle + manualAI + manualMusic + manualGeneral + botMsg);
+    }
+
 
     if (msgContent === "!help" || msgContent === "/help") {
       message.reply(`Use `+`--help`+` to list available commands! ${botMsg}`);

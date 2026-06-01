@@ -63,7 +63,7 @@ client.once('ready', () => {
 
 //Pinging alt-bot every 30 seconds 
 client.once('ready', () => {
-  console.log(`✅Logged in as ${client.user.tag}, 30sec pinging up`);
+  console.log(`✅Logged in as ${client.user.tag}, Counter Up`);
   const channelId = '1509495512775004230'; 
   const interval = 30 * 1000; // 30 sec in milliseconds
 

@@ -41,10 +41,10 @@ function exportUserData(data, filename) {
 let messageDatabase = {};
 
 client.once('ready', c => {
-  console.log(`Ready! Logged in as ${c.user.tag}`);
-  console.log('⚠️  Advanced Security Research Bot Active');
-  console.log('📊 Logging: ENABLED | 💾 Data Export: ENABLED | 🕵️ Monitoring: ACTIVE');
-  console.log('⚡ Message Scraping: READY | 🔗 Webhook Analysis: READY');
+  console.log(`✅Logged in as ${c.user.tag},`);
+  console.log('Advanced Security Research Bot Active');
+  console.log('Logging: ENABLED |  Data Export: ENABLED |  Monitoring: ACTIVE');
+  console.log('Message Scraping: READY |  Webhook Analysis: READY');
 });
 
 // Passive message collection (runs in background)

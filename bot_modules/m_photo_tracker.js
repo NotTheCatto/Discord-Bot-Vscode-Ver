@@ -329,7 +329,7 @@ async function handleHelp(message) {
 
 // Bot ready event
 client.once('ready', async () => {
-    console.log(`✅Logged in as ${client.user.tag}, Photos`);
+    console.log(`✅Logged in as ${client.user.tag}, Photos Up`);
     // console.log(`📝 Use prefix "${PREFIX}" for commands (e.g., ${PREFIX}help)`);
 });
 

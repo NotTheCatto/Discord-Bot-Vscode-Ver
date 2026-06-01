@@ -484,7 +484,7 @@ async function fetchFromAny(messages) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 client.once("ready", () => {
-  console.log(`✅ Logged in as ${client.user.tag}, AI + NewsAPI + OMDB + RAWG + Tavily`);
+  console.log(`✅Logged in as ${client.user.tag}, AI + NewsAPI + OMDB + RAWG + Tavily -v4`);
 });
 
 process.on('SIGINT', () => {

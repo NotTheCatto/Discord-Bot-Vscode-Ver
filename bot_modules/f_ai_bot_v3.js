@@ -431,7 +431,7 @@ async function fetchSearchResults(userInput) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 client.once("ready", () => {
-  console.log(`✅ Logged in as ${client.user.tag}, AI + NewsAPI + TMDB + RAWG + Tavily`);
+  console.log(`✅Logged in as ${client.user.tag}, AI + NewsAPI + TMDB + RAWG + Tavily -v3`);
 });
 
 process.on('SIGINT', () => {
@@ -510,7 +510,7 @@ Guidelines:
 - Match the tone of the conversation (casual if they're casual, serious if they're serious)
 - If you don't know something, say so honestly instead of guessing
 - Use plain language, avoid unnecessary jargon
-- If someone asks a question regarding a movie, show, or game, provide a brief summary and key details (like release date, rating, genre) and link to a source for more info
+- If someone asks a question regarding a movie, show, or game, provide key details (like release date, rating, genre) and link to a source for more info
 - If someone asks a technical question, break it down step by step
 - Don't pad responses with filler phrases like "Great question!" or "Certainly!"
 - When real-time data is provided above, treat it as ground truth — never contradict or ignore it
