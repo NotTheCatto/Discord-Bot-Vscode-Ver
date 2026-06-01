@@ -15,7 +15,7 @@ const client = new Client({
 });
 
 // Initialize SQLite database
-const dbPath = path.join(__dirname, '../photos.db');
+const dbPath = path.join(__dirname, '../data/photos.db');
 const db = new sqlite3.Database(dbPath);
 
 // Create tables if they don't exist

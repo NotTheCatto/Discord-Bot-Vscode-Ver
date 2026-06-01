@@ -97,7 +97,7 @@ const FREE_MODELS = [
     "gemini-2.5-flash",
   "gemini-2.5-flash-lite",
   // "nvidia/nemotron-3-nano-30b-a3b:free",
-  // "meta-llama/llama-3.3-70b-instruct:free",
+  //   // "meta-llama/llama-3.3-70b-instruct:free",
   // "mistralai/mistral-7b-instruct:free",
   // "google/gemma-3-27b-it:free",
   // "deepseek/deepseek-r1-0528-qwen3-8b:free",

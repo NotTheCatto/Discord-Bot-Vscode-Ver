@@ -11,7 +11,7 @@ const client = new Discord.Client({
 });
 
 // ── conversations.db — chat memory ───────────────────────────────────────────
-const dbPath = path.join(__dirname, 'conversations.db');
+const dbPath = path.join(__dirname, '../data/conversations.db');
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
@@ -26,13 +26,15 @@ db.serialize(() => {
 });
 
 // ── userdata.db — user settings (location, etc.) ─────────────────────────────
-const userdataPath = path.join(__dirname, '../userdata.db');
+const userdataPath = path.join(__dirname, '../data/userdata.db');
 const udb = new sqlite3.Database(userdataPath);
 
 udb.serialize(() => {
   udb.run(`CREATE TABLE IF NOT EXISTS user_locations (
     user_id   TEXT PRIMARY KEY,
-    location  TEXT NOT NULL,
+    city      TEXT NOT NULL,
+    state     TEXT NOT NULL,
+    nation    TEXT NOT NULL,
     updated_at INTEGER NOT NULL
   )`);
 });
@@ -40,13 +42,10 @@ udb.serialize(() => {
 
 const MAX_HISTORY = 30;
 
-// ── Free models to rotate through when rate limited ──────────────────────────
+// ── Free models ───────────────────────────────────────────────────────────────
 const FREE_MODELS = [
-  "nvidia/nemotron-3-nano-30b-a3b:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "mistralai/mistral-7b-instruct:free",
-  "google/gemma-3-27b-it:free",
-  "deepseek/deepseek-r1-0528-qwen3-8b:free",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -101,18 +100,18 @@ function getConversationStats(userId) {
 // ── User location (userdata.db) ───────────────────────────────────────────────
 function getUserLocation(userId) {
   return new Promise((resolve, reject) => {
-    udb.get(`SELECT location FROM user_locations WHERE user_id = ?`, [userId], (err, row) => {
+    udb.get(`SELECT city, state, nation FROM user_locations WHERE user_id = ?`, [userId], (err, row) => {
       if (err) reject(err);
-      else resolve(row ? row.location : null);
+      else resolve(row || null); // returns { city, state, nation } or null
     });
   });
 }
 
-function setUserLocation(userId, location) {
+function setUserLocation(userId, city, state, nation) {
   return new Promise((resolve, reject) => {
     udb.run(
-      `INSERT OR REPLACE INTO user_locations (user_id, location, updated_at) VALUES (?, ?, ?)`,
-      [userId, location, Date.now()],
+      `INSERT OR REPLACE INTO user_locations (user_id, city, state, nation, updated_at) VALUES (?, ?, ?, ?, ?)`,
+      [userId, city, state, nation, Date.now()],
       function(err) { if (err) reject(err); else resolve(); }
     );
   });
@@ -125,6 +124,12 @@ function clearUserLocation(userId) {
       else resolve(this.changes);
     });
   });
+}
+
+// Helper — format location object into a readable string
+function formatLocation(loc) {
+  if (!loc) return null;
+  return `${loc.city}, ${loc.state}, ${loc.nation}`;
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -179,13 +184,9 @@ async function webSearch(query) {
     }
 
     const data = await response.json();
-
-    // Collect results: Abstract, RelatedTopics, Results
     const parts = [];
 
-    if (data.Abstract) {
-      parts.push(data.Abstract);
-    }
+    if (data.Abstract) parts.push(data.Abstract);
 
     if (data.Results?.length) {
       data.Results.slice(0, 3).forEach(r => {
@@ -214,13 +215,11 @@ async function webSearch(query) {
 async function fetchFromAny(messages) {
   for (const model of FREE_MODELS) {
     console.log(`Trying model: ${model}`);
-    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
-        "HTTP-Referer": "https://your-site.com",
-        "X-Title": "Discord Bot"
+        "Authorization": `Bearer ${process.env.GOOGLE_API_KEY}`
       },
       body: JSON.stringify({
         model,
@@ -255,7 +254,7 @@ async function fetchFromAny(messages) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 client.once("ready", () => {
-  console.log(`✅Logged in as ${client.user.tag}, AI + location search`);
+  console.log(`✅ Logged in as ${client.user.tag}, AI + location search`);
 });
 
 process.on('SIGINT', () => {
@@ -299,15 +298,28 @@ client.on("messageCreate", async (message) => {
     }
   }
 
-  // ── ai--setlocation <place> ─────────────────────────────────────────────────
+  // ── ai--setlocation city, state, nation ────────────────────────────────────
   if (msgLower.includes('ai--setlocation')) {
-    const location = message.content.replace(/ai--setlocation/i, '').trim();
-    if (!location) {
-      return await message.reply('❌ Please provide a location.\nExample: `ai--setlocation Penang, Malaysia`');
+    const raw = message.content.replace(/ai--setlocation/i, '').trim();
+    if (!raw) {
+      return await message.reply(
+        '❌ Please provide your location in this format:\n`ai--setlocation city, state, nation`\nExample: `ai--setlocation Sungai Ara, Penang, Malaysia`'
+      );
     }
+
+    const parts = raw.split(',').map(s => s.trim());
+    if (parts.length !== 3 || parts.some(p => !p)) {
+      return await message.reply(
+        '❌ Invalid format. Use:\n`ai--setlocation city, state, nation`\nExample: `ai--setlocation Sungai Ara, Penang, Malaysia`'
+      );
+    }
+
+    const [city, state, nation] = parts;
     try {
-      await setUserLocation(userId, location);
-      return await message.reply(`📍 Location saved as **${location}**! I'll use this for nearby suggestions.`);
+      await setUserLocation(userId, city, state, nation);
+      return await message.reply(
+        `📍 Location saved!\n🏙️ City: **${city}**\n🗺️ State: **${state}**\n🌏 Nation: **${nation}**`
+      );
     } catch (err) {
       console.error('Error saving location:', err);
       return await message.reply("❌ Error saving location. Try again later.");
@@ -317,13 +329,15 @@ client.on("messageCreate", async (message) => {
   // ── ai--mylocation ──────────────────────────────────────────────────────────
   if (msgLower.includes('ai--mylocation')) {
     try {
-      const location = await getUserLocation(userId);
-      if (!location) {
-        return await message.reply('📍 No location set.\nUse `ai--setlocation <place>` to set one.');
+      const loc = await getUserLocation(userId);
+      if (!loc) {
+        return await message.reply(
+          '📍 No location set.\nUse `ai--setlocation city, state, nation` to set one.\nExample: `ai--setlocation Sungai Ara, Penang, Malaysia`'
+        );
       }
       return await message.reply(
-        `📍 Your location is set to **${location}**.\n` +
-        `\`ai--setlocation <place>\` — change it\n` +
+        `📍 **Your Location:**\n🏙️ City: **${loc.city}**\n🗺️ State: **${loc.state}**\n🌏 Nation: **${loc.nation}**\n\n` +
+        `\`ai--setlocation city, state, nation\` — change it\n` +
         `\`ai--clearlocation\` — remove it`
       );
     } catch (err) {
@@ -357,13 +371,14 @@ client.on("messageCreate", async (message) => {
     ]);
 
     console.log(`Loaded ${conversationHistory.length} previous messages for ${userName}`);
-    console.log(`User location: ${userLocation || 'not set'}`);
+    const locationStr = formatLocation(userLocation);
+    console.log(`User location: ${locationStr || 'not set'}`);
 
     // If location-related question and user has a location, do a DDG search
     let searchResults = '';
     if (userLocation && needsLocationSearch(userInput)) {
       await message.channel.sendTyping();
-      searchResults = await webSearch(`${userInput} near ${userLocation}`) || '';
+      searchResults = await webSearch(`${userInput} near ${locationStr}`) || '';
       if (searchResults) {
         console.log(`Got DDG results (${searchResults.length} chars)`);
       } else {
@@ -383,7 +398,7 @@ Guidelines:
 - Use plain language, avoid unnecessary jargon
 - If someone asks a technical question, break it down step by step
 - Don't pad responses with filler phrases like "Great question!" or "Certainly!"
-${userLocation ? `\nThe user is located in ${userLocation}. Factor this in when they ask about nearby places, clinics, food, etc.` : ''}
+${locationStr ? `\nThe user is located in ${locationStr}. Factor this in when they ask about nearby places, clinics, food, etc.` : ''}
 ${searchResults ? `\nReal-time search results for their query — use these to give accurate local suggestions:\n${searchResults}` : ''}
 ${channelContext ? `\nRecent channel conversation for context:\n${channelContext}` : ''}`
       },
@@ -395,7 +410,7 @@ ${channelContext ? `\nRecent channel conversation for context:\n${channelContext
 
     if (!reply) {
       console.error("All models rate limited or failed");
-      return await message.reply("⏳ All free AI models are rate limited right now. Try again in a minute.");
+      return await message.reply("⏳ All AI models are rate limited right now. Try again in a minute.");
     }
 
     try {
