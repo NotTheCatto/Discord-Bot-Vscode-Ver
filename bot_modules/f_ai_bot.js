@@ -27,15 +27,6 @@ db.serialize(() => {
 
 const MAX_HISTORY = 30;
 
-// ── Free models to rotate through when rate limited ──────────────────────────
-const FREE_MODELS = [
-  "nvidia/nemotron-3-nano-30b-a3b:free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "mistralai/mistral-7b-instruct:free",
-  "google/gemma-3-27b-it:free",
-  "deepseek/deepseek-r1-0528-qwen3-8b:free",
-];
-// ─────────────────────────────────────────────────────────────────────────────
 
 function getConversationHistory(userId) {
   return new Promise((resolve, reject) => {
@@ -101,6 +92,15 @@ async function getChannelContext(channel, limit = 30) {
   }
 }
 // ─────────────────────────────────────────────────────────────────────────────
+// ── Free models to rotate through when rate limited ──────────────────────────
+const FREE_MODELS = [
+  "nvidia/nemotron-3-nano-30b-a3b:free",
+  "meta-llama/llama-3.3-70b-instruct:free",
+  "mistralai/mistral-7b-instruct:free",
+  "google/gemma-3-27b-it:free",
+  "deepseek/deepseek-r1-0528-qwen3-8b:free",
+];
+// ─────────────────────────────────────────────────────────────────────────────
 
 // ── Try each model in order, skip on 429, return null if all fail ─────────────
 async function fetchFromAny(messages) {
@@ -121,24 +121,20 @@ async function fetchFromAny(messages) {
         max_tokens: 1500
       })
     });
-
     if (response.status === 429) {
       console.log(`Model ${model} is rate limited, trying next...`);
       continue;
     }
-
     if (!response.ok) {
       const errText = await response.text();
       console.error(`Model ${model} error ${response.status}:`, errText);
       continue;
     }
-
     const data = await response.json();
     if (data.choices?.[0]?.message?.content) {
       console.log(`Got response from model: ${model}`);
       return data.choices[0].message.content.trim();
     }
-
     console.log(`Model ${model} returned empty, trying next...`);
   }
 
@@ -159,6 +155,7 @@ process.on('SIGINT', () => {
   });
 });
 
+// command ai--clearmemo to clear memory
 client.on("messageCreate", async (message) => {
   if (message.author.bot) return;
   if (message.content.length < 3) return;

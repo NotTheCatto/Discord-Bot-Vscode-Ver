@@ -31,6 +31,8 @@ client.once('ready', async () => {
 // Import modules
 require('./bot_modules/m_word_trigger.js');
 require('./bot_modules/f_ai_bot.js');
+require('./bot_modules/f_ai_location.js');
+
 require('./bot_modules/m_photo_tracker.js');
 require('./bot_modules/f_info_retrieve.js');
 require('./bot_modules/f_music.js');
