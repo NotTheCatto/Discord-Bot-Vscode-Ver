@@ -21,7 +21,7 @@ let creator;
 client.once('ready', async () => {
   try {
     creator = await client.users.fetch("693111194319323197");
-    console.log(`✅Logged in as ${client.user.tag}, owned by ${creator.tag}. Execution Up`);
+    console.log(`✅Logged in as ${client.user.tag}, owned by ${creator.tag}. execution Up`);
   } catch (err) {
     console.error("Failed to fetch owner user:", err);
   }
@@ -31,6 +31,7 @@ client.once('ready', async () => {
 // import modules
 require('./bot_modules/m_word_trigger.js');
 require('./bot_modules/m_photo_tracker.js');
+require('./bot_modules/m_stay_up.js');
 
 // import features
 require('./bot_modules/f_info_retrieve.js');
@@ -41,7 +42,6 @@ require('./bot_modules/f_ai_bot_v3.js');
 // require('./bot_modules/f_ai_bot_v4.js');
 
 // import additional bots
-// require('./bot_modules/m_stay_up.js');
 // require('./additional_modules/caller1.js');
 // require('./additional_modules/caller2.js');
 // require('./additional_modules/caller3.js');
@@ -64,8 +64,6 @@ client.on("messageCreate", message => {
     
     var manualAI = "\n\n**# AI Commands** [Always available — not affected by keyword control]\n"+
     "`@wes {your message}` - Chat directly with the AI.\n"+
-    "`ai--clearmemo` - Clears your AI chat memory.\n"+
-    "`ai--memostat` - Displays your conversation statistics.\n"+
     "`--helpai` - Show AI-specific help information.\n"+
     "\n**Note:** the AI model is constantly changing, so some information may be outdated (late or early 2025). Long messages may take a while to process due to response latency.\n";
     // ai model is constantly changing, so some infoamtion may be outdated (late or early 2025) 
@@ -114,7 +112,7 @@ client.on("messageCreate", message => {
     }
 
     if (msgContent.includes("--helpai")) {
-      message.reply(manualToggle + manualAI + manualMusic + manualGeneral + botMsg);
+      message.reply(manualAIAdv+ botMsg);
     }
 
 
