@@ -33,7 +33,8 @@ const FREE_MODELS = [
 //   "gemini-2.5-flash",
 //   "gemini-2.5-flash-lite",
   "gemini-3.1-flash-lite",
-  "gemini-3-flash-live",
+  "gemini-3.1-flash-live-preview",
+  "gemini-embedding-2-preview",
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -104,7 +105,7 @@ async function getChannelContext(channel, limit = 20) {
 
 // ── Keyword triggers ──────────────────────────────────────────────────────────
 const NEWS_TRIGGERS = [
-  'news', 'latest', 'update', 'happening', 'today', 'current', 'recently',
+  'news', 'update', 'happening', 'today', 'current', 'recently',
   'just announced', 'breaking', 'headline',
 ];
 
@@ -114,17 +115,19 @@ const MOVIE_TRIGGERS = [
 ];
 
 const GAME_TRIGGERS = [
-  'game', 'game release', 'launch date', 'came out', 'dropping',
+  'game', 'games', 'game release', 'launch date', 'came out', 'dropping',
   'dlc', 'update', 'patch', 'steam', 'playstation', 'xbox', 'nintendo', 
+  'console', 'pc', 'ps5', 'ps4', 'xbox series', 'switch', 'genre', 'developer', 'publisher', 
+  'soul like', 'souls', 'soul', 'rpg', 'fps', 'mmo', 'roguelike', 'open world', 'indie',
 ];
 
-const TAVILY_TRIGGERS = [
-  'score', 'match', 'vs', 'winner', 'champion', 'league', 'tournament',
-  'weather', 'forecast', 'temperature',
-  'bitcoin', 'crypto', 'stock', 'price', 'market',
-  'concert', 'event', 'ticket', 'tour',
-  'who is', 'what is', 'when did', 'how much', 'where is',
-];
+// const TAVILY_TRIGGERS = [
+//   'score', 'match', 'vs', 'winner', 'champion', 'league', 'tournament',
+//   'weather', 'forecast', 'temperature',
+//   'bitcoin', 'crypto', 'stock', 'price', 'market',
+//   'concert', 'event', 'ticket', 'tour',
+//   'who is', 'what is', 'when did', 'how much', 'where is',
+// ];
 
 function detectCategory(text) {
   const lower = text.toLowerCase();
@@ -170,11 +173,11 @@ function stripDateFromQuery(text) {
 // ── Query cleaner (strip filler words) ───────────────────────────────────────
 function buildSearchQuery(text) {
   const fillerWords = [
-    'whats', "what's", 'what is', 'what are', 'tell me', 'can you', 'do you know',
-    'hey', 'yo', 'bro', 'please', 'pls', 'lah', 'la', 'ah', 'oh',
-    'did', 'does', 'is there', 'are there', 'how is', 'how was',
-    'omg', 'wtf', 'any', 'about', 'the', 'a ', 'an ',
-    'named', 'called', 'titled',
+    'whats', "what's", 'what is', 'what are', 'tell me', 'can you', 'do you know', 
+    'hey', 'yo', 'bro', 'please', 'pls', 'lah', 'la', 'ah', 'oh', 
+    'did', 'does', 'is there', 'are there', 'how is', 'how was', 'who is', 'who was', 'when is', 'when was', 'where is', 'where was',
+    'omg', 'wtf', 'any', 'about', 'the', 'a ', 'an ', 'of', 'in', 'on', 'for', 'with', 'at', 'by', 'from',
+    'named', 'called', 'titled', 'name', 'title', 'called', 'titled',
     //
     'rating', 'ratings', 'rated', 'score', 'review', 'reviews',
     'movie', 'film', 'show', 'series', 'streaming',
@@ -208,7 +211,7 @@ async function searchNews(rawQuery) {
 
     const parts = ['**Latest News:**'];
     data.articles.slice(0, 4).forEach(a => {
-      parts.push(`• **${a.title}** — ${a.description?.slice(0, 150) || 'No description'}...`);
+      parts.push(`• **${a.title}** — ${a.description?.slice(0, 150) || 'No description'}... ${a.url}`);
     });
     const result = parts.join('\n').trim();
     console.log(`NewsAPI returned ${result.length} chars`);
@@ -300,11 +303,11 @@ async function searchMovie(rawQuery) {
     const genres   = d.genres?.map(g => g.name).join(', ') || 'N/A';
     const cast     = d.credits?.cast?.slice(0, 4).map(c => c.name).join(', ') || 'N/A';
     const status   = d.status || 'N/A';
-    const poster   = top.poster_path ? `https://image.tmdb.org/t/p/w500${top.poster_path}` : null;
-const tmdbLink = `https://www.themoviedb.org/${type}/${id}`;    
+    // const poster   = top.poster_path ? `https://image.tmdb.org/t/p/w500${top.poster_path}` : null;
+    const tmdbLink = `https://www.themoviedb.org/${type}/${id}`;    
 
     const result = [
-        poster,   // Discord auto-embeds image URLs on their own line
+        // poster,   // Discord auto-embeds image URLs on their own line
         `**${title}** (${year}) — ${type === 'tv' ? '📺 TV Show' : '🎬 Movie'}`,
         `⭐ TMDB: ${rating}/10 (${votes} votes) | 🎭 Genre: ${genres}`,
         `📝 ${overview}`,
@@ -386,45 +389,45 @@ async function searchGame(rawQuery) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── Tavily (catch-all fallback) ───────────────────────────────────────────────
-async function searchTavily(rawQuery) {
-  const query = buildSearchQuery(rawQuery);
-  try {
-    console.log(`🔍 Tavily searching: ${query}`);
-    const response = await fetch("https://api.tavily.com/search", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${process.env.TAVILY_API_KEY}`
-      },
-      body: JSON.stringify({
-        query,
-        search_depth: "advanced",
-        max_results: 5,
-        include_answer: true,
-        include_raw_content: false,
-      })
-    });
-    if (!response.ok) {
-      console.error('Tavily failed:', response.status);
-      return null;
-    }
-    const data = await response.json();
-    const parts = [];
-    if (data.answer) parts.push(`**Summary:** ${data.answer}`);
-    if (data.results?.length) {
-      parts.push('\n**Sources:**');
-      data.results.slice(0, 3).forEach(r => {
-        parts.push(`• **${r.title}** — ${r.content?.slice(0, 200)}...`);
-      });
-    }
-    const result = parts.join('\n').trim();
-    console.log(`Tavily returned ${result.length} chars`);
-    return result || null;
-  } catch (err) {
-    console.error('Tavily error:', err);
-    return null;
-  }
-}
+// async function searchTavily(rawQuery) {
+//   const query = buildSearchQuery(rawQuery);
+//   try {
+//     console.log(`🔍 Tavily searching: ${query}`);
+//     const response = await fetch("https://api.tavily.com/search", {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json",
+//         "Authorization": `Bearer ${process.env.TAVILY_API_KEY}`
+//       },
+//       body: JSON.stringify({
+//         query,
+//         search_depth: "advanced",
+//         max_results: 5,
+//         include_answer: true,
+//         include_raw_content: false,
+//       })
+//     });
+//     if (!response.ok) {
+//       console.error('Tavily failed:', response.status);
+//       return null;
+//     }
+//     const data = await response.json();
+//     const parts = [];
+//     if (data.answer) parts.push(`**Summary:** ${data.answer}`);
+//     if (data.results?.length) {
+//       parts.push('\n**Sources:**');
+//       data.results.slice(0, 3).forEach(r => {
+//         parts.push(`• **${r.title}** — ${r.content?.slice(0, 200)}...`);
+//       });
+//     }
+//     const result = parts.join('\n').trim();
+//     console.log(`Tavily returned ${result.length} chars`);
+//     return result || null;
+//   } catch (err) {
+//     console.error('Tavily error:', err);
+//     return null;
+//   }
+// }
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── Route to correct API based on category ────────────────────────────────────
@@ -434,8 +437,8 @@ async function fetchSearchResults(userInput) {
 
   switch (category) {
     case 'news':  return await searchNews(userInput);
-    case 'movie': return await searchMovie(userInput);
     case 'game':  return await searchGame(userInput);
+    case 'movie': return await searchMovie(userInput);
     case 'tavily': return await searchTavily(userInput);
     default: return null;
   }
@@ -561,12 +564,16 @@ Guidelines:
 - Match the tone of the conversation (casual if they're casual, serious if they're serious)
 - If you don't know something, say so honestly instead of guessing
 - Use plain language, avoid unnecessary jargon
+- If someone asks a question regarding a movie, show, or game, provide a brief summary and key details (like release date, rating, genre) and link to a source for more info
 - If someone asks a technical question, break it down step by step
 - Don't pad responses with filler phrases like "Great question!" or "Certainly!"
 - When real-time data is provided above, treat it as ground truth — never contradict or ignore it
 - NEVER say you don't have information when real-time data has been provided above — use it to answer the question. If the data is incomplete, say "Based on the information I have..." and answer as best you can using that data.
 ${searchResults
-  ? `\nIMPORTANT: You MUST base your answer ONLY on the following real-time data. Do NOT use your training knowledge for this topic. Do NOT say you don't have information — the data below IS your information:\n\n${searchResults}\n\nPresent this data clearly to the user.`
+  ? `\nIMPORTANT: You MUST base your answer ONLY on the following real-time data. Do NOT use your training knowledge for this topic. Do NOT say you don't have information — the data below IS your information:\n\n${searchResults}\n\nPresent this data clearly to the user. 
+  Do NOT REMOVE any URLs or links:\n\n${searchResults}`
+//   Do NOT rewrite, summarize, or reformat it ON NEWS ARTICLES. 
+//   ?`\nIMPORTANT: You MUST copy and display the following data EXACTLY as formatted below. Do NOT rewrite, summarize, or reformat it. Do NOT drop any URLs or links. Output it verbatim:\n\n${searchResults}`
   : '\nNo real-time data was retrieved. Answer from your own training knowledge and be transparent if something may be outdated.'}
 ${channelContext ? `\nRecent channel conversation for context:\n${channelContext}` : ''}`
       },
