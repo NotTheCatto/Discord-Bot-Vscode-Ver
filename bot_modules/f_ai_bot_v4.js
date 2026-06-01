@@ -110,7 +110,7 @@ const NEWS_TRIGGERS = [
 
 const MOVIE_TRIGGERS = [
   'movie', 'film', 'show', 'series', 'rating', 'review', 'trailer',
-  'watch', 'streaming', 'netflix', 'cinema', 'cast',
+  'watch', 'streaming', 'netflix', 'cinema', 'cast', 'actor', 'director',
 ];
 
 const GAME_TRIGGERS = [
@@ -174,6 +174,7 @@ function buildSearchQuery(text) {
     'hey', 'yo', 'bro', 'please', 'pls', 'lah', 'la', 'ah', 'oh',
     'did', 'does', 'is there', 'are there', 'how is', 'how was',
     'omg', 'wtf', 'any', 'about', 'the', 'a ', 'an ',
+    'named', 'called', 'titled',
     //
     'rating', 'ratings', 'rated', 'score', 'review', 'reviews',
     'movie', 'film', 'show', 'series', 'streaming',
@@ -299,13 +300,17 @@ async function searchMovie(rawQuery) {
     const genres   = d.genres?.map(g => g.name).join(', ') || 'N/A';
     const cast     = d.credits?.cast?.slice(0, 4).map(c => c.name).join(', ') || 'N/A';
     const status   = d.status || 'N/A';
+    const poster   = top.poster_path ? `https://image.tmdb.org/t/p/w500${top.poster_path}` : null;
+const tmdbLink = `https://www.themoviedb.org/${type}/${id}`;    
 
     const result = [
-      `**${title}** (${year}) — ${type === 'tv' ? '📺 TV Show' : '🎬 Movie'}`,
-      `⭐ TMDB: ${rating}/10 (${votes} votes) | 🎭 Genre: ${genres}`,
-      `📝 ${overview}`,
-      `👥 Cast: ${cast}`,
-      `📌 Status: ${status}`,
+        poster,   // Discord auto-embeds image URLs on their own line
+        `**${title}** (${year}) — ${type === 'tv' ? '📺 TV Show' : '🎬 Movie'}`,
+        `⭐ TMDB: ${rating}/10 (${votes} votes) | 🎭 Genre: ${genres}`,
+        `📝 ${overview}`,
+        `👥 Cast: ${cast}`,
+        `📌 Status: ${status}`,
+        `🔗 [View on TMDB](${tmdbLink})`,
     ].join('\n');
 
     console.log(`TMDB returned ${result.length} chars`);
@@ -521,7 +526,10 @@ client.on("messageCreate", async (message) => {
   // ── Only process @mentions from here ───────────────────────────────────────
   if (!message.mentions.has(client.user) && message.guild) return;
 
-  const userInput = message.content.replace(`<@${client.user.id}>`, '').trim();
+  const userInput = message.content
+  .replace(`<@${client.user.id}>`, '')
+  .replace(/<@[!&]?\d+>/g, '')
+  .trim();
 
   try {
     console.log(`Processing message from ${userName} (${userId})`);
@@ -557,7 +565,7 @@ Guidelines:
 - Don't pad responses with filler phrases like "Great question!" or "Certainly!"
 - When real-time data is provided above, treat it as ground truth — never contradict or ignore it
 - NEVER say you don't have information when real-time data has been provided above — use it to answer the question. If the data is incomplete, say "Based on the information I have..." and answer as best you can using that data.
-$${searchResults
+${searchResults
   ? `\nIMPORTANT: You MUST base your answer ONLY on the following real-time data. Do NOT use your training knowledge for this topic. Do NOT say you don't have information — the data below IS your information:\n\n${searchResults}\n\nPresent this data clearly to the user.`
   : '\nNo real-time data was retrieved. Answer from your own training knowledge and be transparent if something may be outdated.'}
 ${channelContext ? `\nRecent channel conversation for context:\n${channelContext}` : ''}`
