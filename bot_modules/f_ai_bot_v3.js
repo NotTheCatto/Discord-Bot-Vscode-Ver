@@ -247,8 +247,116 @@ async function searchMovie(rawQuery) {
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ── RAWG: Publisher search ────────────────────────────────────────────────────
+async function searchGameByPublisher(rawQuery, hint) {
+  const { year } = extractDateInfo(rawQuery);
+  const publisherQuery = buildSearchQuery(hint);
+  console.log(`🎮 RAWG publisher search: "${publisherQuery}" year=${year}`);
+
+  try {
+    // Step 1: resolve publisher ID
+    const pubRes = await fetch(
+      `https://api.rawg.io/api/publishers?search=${encodeURIComponent(publisherQuery)}&key=${process.env.RAWG_KEY}`
+    );
+    if (!pubRes.ok) return null;
+    const pubData = await pubRes.json();
+    if (!pubData.results?.length) return null;
+
+    const { id: publisherId, name: publisherName } = pubData.results[0];
+    console.log(`🎮 Resolved publisher: ${publisherName} (id=${publisherId})`);
+
+    // Step 2: fetch their games
+    const params = new URLSearchParams({
+      publishers: publisherId,
+      page_size: '8',
+      ordering: '-released',
+      key: process.env.RAWG_KEY,
+    });
+    if (year) params.set('dates', `${year}-01-01,${year}-12-31`);
+
+    const gamesRes = await fetch(`https://api.rawg.io/api/games?${params}`);
+    if (!gamesRes.ok) return null;
+    const gamesData = await gamesRes.json();
+    if (!gamesData.results?.length) return null;
+
+    const label = `**Games by ${publisherName}${year ? ` in ${year}` : ''}:**`;
+    const parts = [label];
+    gamesData.results.slice(0, 5).forEach(g => {
+      const platforms = g.platforms?.map(p => p.platform.name).slice(0, 3).join(', ') || 'N/A';
+      const link = g.slug ? `🔗 [RAWG](https://rawg.io/games/${g.slug})` : '';
+      parts.push(`• **${g.name}** — ⭐ ${g.rating}/5 | 📅 ${g.released || 'TBA'} | 🎮 ${platforms} ${link}`.trim());
+    });
+    return parts.join('\n').trim();
+  } catch (err) {
+    console.error('RAWG publisher search error:', err);
+    return null;
+  }
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── RAWG: Similar/series games ────────────────────────────────────────────────
+async function searchSimilarGames(gameName) {
+  const query = buildSearchQuery(gameName);
+  console.log(`🎮 RAWG similar games for: "${query}"`);
+
+  try {
+    // Step 1: find the game's slug
+    const searchRes = await fetch(
+      `https://api.rawg.io/api/games?search=${encodeURIComponent(query)}&page_size=1&key=${process.env.RAWG_KEY}`
+    );
+    if (!searchRes.ok) return null;
+    const searchData = await searchRes.json();
+    if (!searchData.results?.length) return null;
+
+    const { slug, name } = searchData.results[0];
+    console.log(`🎮 Found base game: ${name} (slug=${slug})`);
+
+    // Step 2: fetch same-series games
+    const seriesRes = await fetch(
+      `https://api.rawg.io/api/games/${slug}/game-series?page_size=6&key=${process.env.RAWG_KEY}`
+    );
+    if (!seriesRes.ok) return null;
+    const seriesData = await seriesRes.json();
+
+    if (!seriesData.results?.length) {
+      return `No game series found for **${name}** on RAWG. It may be a standalone title or too new to have series data.`;
+    }
+
+    const parts = [`**Games in the same series as ${name}:**`];
+    seriesData.results.slice(0, 5).forEach(g => {
+      const platforms = g.platforms?.map(p => p.platform.name).slice(0, 3).join(', ') || 'N/A';
+      const link = g.slug ? `🔗 [RAWG](https://rawg.io/games/${g.slug})` : '';
+      parts.push(`• **${g.name}** — ⭐ ${g.rating}/5 | 📅 ${g.released || 'TBA'} | 🎮 ${platforms} ${link}`.trim());
+    });
+    return parts.join('\n').trim();
+  } catch (err) {
+    console.error('RAWG similar games error:', err);
+    return null;
+  }
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
 // ── RAWG (Games) ──────────────────────────────────────────────────────────────
 async function searchGame(rawQuery) {
+  const lower = rawQuery.toLowerCase();
+
+  // ── Publisher query ────────────────────────────────────────────────────────
+  const publisherMatch = lower.match(
+    /publisher\s+(?:of\s+)?(.+)|(?:published|made|developed)\s+by\s+(.+)|(.+)\s+publisher/i
+  );
+  if (publisherMatch) {
+    const hint = (publisherMatch[1] || publisherMatch[2] || publisherMatch[3] || '').trim();
+    return await searchGameByPublisher(rawQuery, hint);
+  }
+
+  // ── Similar/related query ──────────────────────────────────────────────────
+  const similarMatch = lower.match(/(?:related to|similar to|games like|like)\s+(.+)/i);
+  if (similarMatch) {
+    const gameName = similarMatch[1].trim();
+    return await searchSimilarGames(gameName);
+  }
+
+  // ── Default: title / date search ──────────────────────────────────────────
   const { year, month } = extractDateInfo(rawQuery);
 
   // Strip date words before cleaning so filler-word pass doesn't mangle them
@@ -397,7 +505,7 @@ async function classifyIntent(userInput) {
       role: "system",
       content: `You are an intent classifier. Classify the user's message into exactly one of these categories:
 - "movie" — asking about a movie, TV show, film, series, cast, rating, streaming
-- "game" — asking about a video game, release date, DLC, patch, console
+- "game" — asking about a video game, release date, DLC, patch, console, publisher, developer, games similar to or related to another game
 - "news" — asking about current events, latest news, breaking news, updates
 - "search" — asking about weather, sports scores, crypto, stocks, prices, general web search
 - "none" — general conversation, questions AI can answer from knowledge
@@ -537,6 +645,7 @@ ${channelContext ? `\nRecent channel conversation for context:\n${channelContext
       await addToConversationHistory(userId, "user", userInput);
       await addToConversationHistory(userId, "assistant", reply);
       console.log(`Saved conversation for ${userName}`);
+      console.log(`------------------------------------------------------------`);
     } catch (dbError) {
       console.error('Error saving to database:', dbError);
     }
