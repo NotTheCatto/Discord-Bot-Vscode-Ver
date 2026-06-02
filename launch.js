@@ -36,11 +36,11 @@ require('./bot_modules/m_word_trigger.js');
 // import features
 // require('./bot_modules/f_info_retrieve.js');
 require('./bot_modules/f_music.js');
-// require('./bot_modules/f_ai_bot.js');
-// require('./bot_modules/f_ai_bot_v2.js');  
-// require('./bot_modules/f_ai_bot_v3.js');
-require('./bot_modules/f_ai_bot_v3.1.js');
-// require('./bot_modules/f_ai_bot_v4.js');
+// require('./bot_experimental/f_ai_bot.js');
+// require('./bot_experimental/f_ai_bot_v2.js');  
+// require('./bot_experimental/f_ai_bot_v3.js');
+require('./bot_experimental/f_ai_bot_v3.1.js');
+// require('./bot_experimental/f_ai_bot_v4.js');
 
 // import additional bots
 // require('./additional_modules/caller1.js');
@@ -72,7 +72,7 @@ client.on("messageCreate", message => {
     var manualAIAdv = "\n\n**# AI Commands** [Always available — not affected by keyword control]\n"+
     "`ai--clearmemo` - Clears your AI chat memory.\n"+
     "`ai--memostat` - Displays your conversation statistics.\n"+
-    "`ai--setlocation` - Save your location (persists forever) add state and city\n"+
+    "`ai--setlocation` - Save your location (persists forever) add state and city (eg. Lilitan sungai ara, Penang, Malaysia)\n"+
     "`ai--mylocation` - Check your saved location\n"+
     "`ai--clearlocation` - Remove your location\n";
     

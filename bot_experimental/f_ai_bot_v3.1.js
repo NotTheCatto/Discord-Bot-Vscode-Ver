@@ -612,7 +612,7 @@ async function fetchSearchResults(userInput) {
 
 
 client.once("ready", () => {
-  console.log(`✅Logged in as ${client.user.tag}, AI + NewsAPI + TMDB + RAWG + Tavily -v3`);
+  console.log(`✅Logged in as ${client.user.tag}, AI + NewsAPI + TMDB + RAWG + Tavily -v3.1`);
 });
 
 process.on('SIGINT', () => {
