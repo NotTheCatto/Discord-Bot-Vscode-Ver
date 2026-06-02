@@ -34,7 +34,7 @@ require('./bot_modules/m_word_trigger.js');
 // require('./bot_modules/m_stay_up.js');
 
 // import features
-// require('./bot_modules/f_info_retrieve.js');
+require('./bot_modules/f_info_retrieve.js');
 require('./bot_modules/f_music.js');
 // require('./bot_experimental/f_ai_bot.js');
 
