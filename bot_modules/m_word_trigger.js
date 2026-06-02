@@ -37,33 +37,39 @@ client.on("messageCreate", message => {
   const msgContent = message.content.toLowerCase();
   const botMsg = `\n\n**(I am a bot, and this action was performed automatically. Please contact ${creator.tag} the moderators of this sub if you have any questions or concerns.)**`;
 
-    // Check for simple toggle commands
-    //OPTION 1: TOGGLE ACCESS BASED ON SERVER PERMISSIONS
-  // if (msgContent === "-ton") {
-  //   // Check if user has permission to manage messages
-  //   if (!message.member.permissions.has("MANAGE_MESSAGES")) {
-  //     message.reply("❌ You need 'Manage Messages' permission to control keyword triggering.");
-  //     return;
-  //   }
-    
-  //   const guildId = message.guild.id;
-  //   keywordToggleStates.set(guildId, true);
-  //   message.reply("✅ Keyword Control is now **enabled** for this server.");
-  //   return;
-  // }
   
-  // if (msgContent === "-toff") {
-  //   // Check if user has permission to manage messages
-  //   if (!message.member.permissions.has("MANAGE_MESSAGES")) {
-  //     message.reply("❌ You need 'Manage Messages' permission to control keyword triggering.");
-  //     return;
-  //   }
+  client.on('messageCreate', message => {
+    if (message.author.bot) return; // Ignore bot messages
     
-  //   const guildId = message.guild.id;
-  //   keywordToggleStates.set(guildId, false);
-  //   message.reply("❌ Keyword Control is now **disabled** for this server.");
-  //   return;
-  // }
+    if (message.content.toLowerCase() === '-uptime') {
+        // Get uptime in milliseconds
+        const uptime = process.uptime() * 1000;
+        
+        // Calculate time units
+        const days = Math.floor(uptime / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((uptime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((uptime % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((uptime % (1000 * 60)) / 1000);
+        
+        // Format the uptime string
+        let uptimeString = '';
+        if (days > 0) uptimeString += `${days}d `;
+        if (hours > 0) uptimeString += `${hours}h `;
+        if (minutes > 0) uptimeString += `${minutes}m `;
+        uptimeString += `${seconds}s`;
+        
+        // Create embed
+        const { MessageEmbed } = require('discord.js');
+        const embed = new MessageEmbed()
+            .setColor('#4aac4a') // dark green color
+            .setTitle('Bot Uptime 🟢')
+            .setDescription(`been online for: **${uptimeString}**`)
+            .setTimestamp()
+            .setFooter({ text: 'Bot Status' });
+        
+        message.reply({ embeds: [embed] });
+    }
+});
   
 
   //OPTION 2: TOGGLE ACCESS BASED WITHOUT SERVER PERMISSIONS

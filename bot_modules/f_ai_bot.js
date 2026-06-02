@@ -11,7 +11,7 @@ const client = new Discord.Client({
 });
 
 // Initialize SQLite database
-const dbPath = path.join(__dirname, 'conversations.db');
+const dbPath = path.join(__dirname, '../data/conversations.db');
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
@@ -96,6 +96,7 @@ async function getChannelContext(channel, limit = 30) {
 const FREE_MODELS = [
     "gemini-2.5-flash",
   "gemini-2.5-flash-lite",
+  "gemini-embedding-2-preview",
   // "nvidia/nemotron-3-nano-30b-a3b:free",
   //   // "meta-llama/llama-3.3-70b-instruct:free",
   // "mistralai/mistral-7b-instruct:free",

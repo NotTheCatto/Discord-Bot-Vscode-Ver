@@ -11,7 +11,7 @@ const client = new Discord.Client({
 });
 
 // ── conversations.db — chat memory ───────────────────────────────────────────
-const dbPath = path.join(__dirname, 'conversations.db');
+const dbPath = path.join(__dirname, '../data/conversations.db');
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {

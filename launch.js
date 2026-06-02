@@ -1,7 +1,7 @@
 const express = require("express")
 const app = express();
 
-const PORT = process.env.PORT || 3002;
+const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
   console.log(`wes is running on port ${PORT}!`);
@@ -16,7 +16,7 @@ const client = new Discord.Client({
 
 // FETCH DISCORD USERNAME BY ID
 // Declare up here for global access
-let creator; 
+// let creator; 
 
 client.once('ready', async () => {
   try {
@@ -95,7 +95,7 @@ client.on("messageCreate", message => {
     "`-ask <question>` - Ask AI assistant anything.\n"+
     "\n**Supported Sources:** SoundCloud (Track URLs)\n"
 
-    var manualGeneral = "\n\n# (disabled)General Commands [Always available — not affected by keyword control]\n"+
+    var manualGeneral = "\n\n# (enabled)General Commands [Always available — not affected by keyword control]\n"+
     "`-uptime` - Check how long the bot has been online.\n"
 
     var updateLog = "\n\n**Update Log**\n"+
@@ -107,7 +107,7 @@ client.on("messageCreate", message => {
     "- **Automatic cleanup** - Limits to last 30 messages per user"
 
  
-      if (msgContent.includes("--help")) {  
+      if (msgContent.includes("----help")) {  
       message.reply(manualToggle + manualAI + manualMusic + manualGeneral + botMsg);
     }
 

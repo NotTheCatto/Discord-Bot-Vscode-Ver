@@ -11,7 +11,7 @@ const client = new Discord.Client({
 });
 
 // ── conversations.db — chat memory ───────────────────────────────────────────
-const dbPath = path.join(__dirname, 'conversations.db');
+const dbPath = path.join(__dirname, '../data/conversations.db');
 const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
@@ -34,6 +34,7 @@ const FREE_MODELS = [
 //   "gemini-2.5-flash-lite",
   "gemini-3.1-flash-lite",
   "gemini-3-flash-live",
+  "gemini-embedding-2-preview",
 ];
 // ─────────────────────────────────────────────────────────────────────────────
 
