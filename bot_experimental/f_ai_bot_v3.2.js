@@ -603,7 +603,7 @@ ${dataSection}`;
 
 
 client.once("ready", () => {
-  console.log(`✅ Logged in as ${client.user.tag}, AI v3.2 — token-optimized`);
+  console.log(`✅Logged in as ${client.user.tag}, AI + NewsAPI + TMDB + RAWG + Tavily v3.2 (token-optimized)`);
 });
 
 process.on('SIGINT', () => {
