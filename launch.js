@@ -37,11 +37,11 @@ require('./bot_modules/m_word_trigger.js');
 // require('./bot_modules/f_info_retrieve.js');
 require('./bot_modules/f_music.js');
 // require('./bot_experimental/f_ai_bot.js');
+
+require('./bot_experimental/f_ai_bot_v3.1.js');
+// require('./bot_experimental/f_ai_bot_v3.2.js');
 // require('./bot_experimental/f_ai_bot_v2.js');  
 // require('./bot_experimental/f_ai_bot_v3.0.js');
-// require('./bot_experimental/f_ai_bot_v3.1.js');
-require('./bot_experimental/f_ai_bot_v3.2.js');
-// require('./bot_experimental/f_ai_bot_v4.js');
 
 // import additional bots
 // require('./additional_modules/caller1.js');
